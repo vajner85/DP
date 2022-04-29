@@ -33,11 +33,12 @@ coords_ren = coords_ren\
     .withColumn("lonMean", lit(meanLon))
 
 # Spherical distance calcualtion based on latitude and longitude with Apache Spark (inspiration: pavlov99, harpaj)
-df = coords_ren.withColumn("a", (
+coords_dist = coords_ren.withColumn("a", (
         pow(sin(radians(col("lat") - col("latMean")) / 2), 2) +
         cos(radians(col("latMean"))) * cos(radians(col("lat"))) *
         pow(sin(radians(col("lon") - col("lonMean")) / 2), 2)
-    )).withColumn("distance[m]", atan2(sqrt(col("a")), sqrt(-col("a") + 1)) * 12742000)
+    )).withColumn("distance_deviation[m]", atan2(sqrt(col("a")), sqrt(-col("a") + 1)) * 12742000)
 
-df.show()
-df.select("start_time", "distance[m]").show()
+coords_dist.show()
+coords_dist.select("start_time", "distance_deviation[m]").orderBy(col("distance_deviation[m]").desc()).show()
+
