@@ -38,6 +38,17 @@ print(transformer.transform(49.452263035996815, 12.806988096043456))
 
 # transformer = Transformer.from_crs(crs_sjtsk, crs_4326)
 # print(transformer.transform(-868208.53,-1095793.57))
+coords_jtsk_rdd = coords_ren.rdd.map(lambda x:
+                                     (x.start_time, transformer.transform(x.lat, x.lon), x.alt)
+                                     )
+coords_jtsk = coords_jtsk_rdd.toDF(["start_time", "coords", "alt"])
 
+coords_jtsk.show()
 
-# print(coords_jtsk)
+coords_sjtsk_rdd = coords_jtsk.rdd.map(lambda x:
+                                   (x.start_time, x.coords[0], x.coords[1], x.alt)
+                                   )
+coords_sjtsk = coords_sjtsk_rdd.toDF(["start_time", "Y", "X", "alt"])
+coords_sjtsk.show()
+
+coords_sjtsk.write.csv("E:\skola\DP\DP\Outputs_write\Output_transformace")
