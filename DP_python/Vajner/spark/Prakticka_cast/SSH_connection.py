@@ -5,14 +5,6 @@ import sshtunnel
 from sshtunnel import SSHTunnelForwarder
 
 # Configure your credentials
-ssh_host = '1.2.3.4'
-ssh_username = 'bob'
-ssh_password = 'SecretPassword'
-database_username = 'bob_smith'
-database_password = 'SecretDBPassword'
-database_name = 'ecommerce'
-localhost = '127.0.0.1'
-
 ssh_host = '173.249.9.41'
 ssh_username = 'edasmon'
 ssh_password = 'Laborato5'

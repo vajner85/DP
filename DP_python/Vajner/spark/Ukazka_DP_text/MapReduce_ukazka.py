@@ -1,5 +1,4 @@
 from pyspark import SparkContext
-from pyspark.sql.functions import struct
 
 sc = SparkContext("local[*]", "PointCount")
 

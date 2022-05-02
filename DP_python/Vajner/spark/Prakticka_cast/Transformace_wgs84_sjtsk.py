@@ -11,6 +11,7 @@ sc = SparkSession.builder \
 path = 'E:\skola\DP\logovani_ublox\data_bez_cisel\proc_checked.csv'
 
 coords = sc.read.csv(path, sep=',', header=True)
+coords.printSchema()
 
 coords = coords \
     .withColumn("start_time", col("start_time").cast(TimestampType())) \

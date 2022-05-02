@@ -2,7 +2,6 @@ from SSH_connection import *
 from pyspark.sql import SparkSession
 from pyspark.sql.types import *
 from pyspark.sql.functions import *
-from datetime import datetime
 
 sc = SparkSession.builder \
     .master("local[*]") \
@@ -22,7 +21,6 @@ print(df)
 df['start_time'] = df['start_time'].astype('str')
 print(df.dtypes)
 
-
 schema = StructType([
     StructField("start_time", StringType()),
     StructField("data_index", IntegerType()),
@@ -36,7 +34,7 @@ schema = StructType([
     StructField("hdop_mean", DoubleType()),
     StructField("fixing_time", IntegerType()),
     StructField("GP_used_mean", IntegerType()),
-    StructField("GA_used_mean",IntegerType()),
+    StructField("GA_used_mean", IntegerType()),
     StructField("GL_used_mean", IntegerType()),
     StructField("GP_visible_mean", IntegerType()),
     StructField("GA_visible_mean", IntegerType()),
@@ -45,7 +43,7 @@ schema = StructType([
     StructField("visible_count", IntegerType())
 ])
 
-sc.conf.set("spark.sql.execution.arrow.enabled","true")
+sc.conf.set("spark.sql.execution.arrow.enabled", "true")
 spark_DF = sc.createDataFrame(df, schema=schema)
 
 spark_DF.select("start_time").show()
