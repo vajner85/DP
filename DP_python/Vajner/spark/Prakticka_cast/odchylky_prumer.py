@@ -1,6 +1,8 @@
 from pyspark.sql import SparkSession
 from pyspark.sql.types import *
 from pyspark.sql.functions import *
+import pandas as pd
+import matplotlib.pyplot as plt
 
 sc = SparkSession.builder \
     .master("local[*]") \
@@ -41,4 +43,19 @@ coords_dist = coords_ren.withColumn("a", (
 
 coords_dist.show()
 coords_dist.select("start_time", "distance_deviation[m]").orderBy(col("distance_deviation[m]").desc()).show()
+
+coords_graph = coords_dist.where(col("distance_deviation[m]") < 0.01)
+
+# Doing the heavy lifting in Spark. We could leverage the `histogram` function from the RDD api
+
+gre_histogram = coords_graph.select('distance_deviation[m]').rdd.flatMap(lambda x: x).histogram(20)
+print(gre_histogram)
+# Loading the Computed Histogram into a Pandas Dataframe for plotting
+pd.DataFrame(
+    list(zip(*gre_histogram)),
+    columns=['dist', 'frequency']
+).set_index(
+    'dist'
+).plot(kind='bar')
+plt.show()
 
