@@ -27,8 +27,8 @@ coords_red = coords.select("start_time", "lat_mean", "lon_mean", "alt_mean")
 newColumns = ["start_time", "lat", "lon", "alt"]
 coords_ren = coords_red.toDF(*newColumns)
 
-meanLat = coords_ren.groupby().avg("lat").take(1)[0][0]
-meanLon = coords_ren.groupby().avg("lon").take(1)[0][0]
+meanLat = coords_ren.groupby().mean("lat").take(1)[0][0]
+meanLon = coords_ren.groupby().mean("lon").take(1)[0][0]
 
 coords_ren = coords_ren\
     .withColumn("latMean", lit(meanLat))\
@@ -48,11 +48,11 @@ coords_graph = coords_dist.where(col("distance_deviation[m]") < 0.01)
 
 # Doing the heavy lifting in Spark. We could leverage the `histogram` function from the RDD api
 
-gre_histogram = coords_graph.select('distance_deviation[m]').rdd.flatMap(lambda x: x).histogram(20)
-print(gre_histogram)
+dist_histogram = coords_graph.select('distance_deviation[m]').rdd.flatMap(lambda x: x).histogram(20)
+print(dist_histogram)
 # Loading the Computed Histogram into a Pandas Dataframe for plotting
 pd.DataFrame(
-    list(zip(*gre_histogram)),
+    list(zip(*dist_histogram)),
     columns=['dist', 'frequency']
 ).set_index(
     'dist'
