@@ -48,7 +48,7 @@ coords_graph = coords_dist.where(col("distance_deviation[m]") < 0.01)
 
 # Doing the heavy lifting in Spark. We could leverage the `histogram` function from the RDD api
 
-dist_histogram = coords_graph.select('distance_deviation[m]').rdd.flatMap(lambda x: x).histogram(20)
+dist_histogram = coords_graph.select(round('distance_deviation[m]',4)).rdd.flatMap(lambda x: x).histogram(20)
 print(dist_histogram)
 # Loading the Computed Histogram into a Pandas Dataframe for plotting
 pd.DataFrame(

@@ -1,0 +1,36 @@
+Uvod
+-	How internet is growing
+o	Procento lidi používající internet - mapa
+o	Jak roste počet dat na internetu obecne cisla tabulka graf
+-	Velky data fascinace
+-	Popis práce – nejdriv popis big dat -> analytics
+-	Snaha najit jiné obecnejsi a versatilnejsi nastroje
+-	Protpojeni zememericstvi a obecnych informaci
+-	Klasicke nastroje groma atd nemusi byt schopny prijmout obrovske množství dat
+-	Bezplatna alternativa
+
+
+
+Zaver
+-	Vyhody
+o	Vyuziti velkych dat- v tom je to především
+o	Napojení primo na zdroj dat/uloziste dat pomocí napr ssh
+o	Streamovaní – teoreticky jak by to slo – nemel jsem jak ověřit ale priklad viz twitter – priklad s odchylkami vzd při streamovani
+o	Rychlost, sql, volnost programování toho co chceme ne jen prednastavene funkce
+-	Nevyhody
+
+o	PySpark a jeho omezení atd
+o	Clovek si musí napsat sam kod
+o	Importy různorodých knihoven – ne vse je ve sparku mozne
+o	Ne vždy idealni zobrazeni vysledku
+o	Téměř vždy je třeba prevest pretypovaní nebo definovat schema, data se vždy nahrají v defaultu jako string
+
+5.2.	Celk zhodnoceni kdy a Kde se teda vyplati pouzit spark/pyspark
+-	Vyplati
+o	Velka data obv
+o	Moznost pripojeni primo na stroj/snimac
+o	Při prebirani dat primo ze serveru – bez  nutnosti cokoliv ukládat na disk, eliminace nutnosti dalšího meziuloziste
+o	Propojení souradnic a informací neprostorového charakteru
+-	Nevyplati
+o	Male množství dat
+o	V klasicke geodesii se stovkou zaznamu asi zbytecny používat – malo dat, jiz vyvinute osvedcene nastroje
