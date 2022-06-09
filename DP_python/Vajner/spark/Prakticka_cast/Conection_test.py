@@ -8,6 +8,14 @@ sc = SparkSession.builder \
     .appName("Import") \
     .getOrCreate()
 
+set_credentials(
+    ssh_host_='173.249.9.41',
+    ssh_username_='edasmon',
+    ssh_password_='Laborato5',
+    database_username_='edasmon',
+    database_password_='edas2016',
+    database_name_='EDASMON')
+
 open_ssh_tunnel()
 mysql_connect()
 df = run_query("SELECT * FROM ublox_test4")
@@ -46,11 +54,12 @@ schema = StructType([
 sc.conf.set("spark.sql.execution.arrow.enabled", "true")
 spark_DF = sc.createDataFrame(df, schema=schema)
 
-spark_DF.select("start_time").show()
+#spark_DF.select("start_time").show()
 
-spark_DF.printSchema()
+#spark_DF.printSchema()
 
 spark_DF = spark_DF.withColumn("start_time", col("start_time").cast(TimestampType()))
 
-spark_DF.printSchema()
-spark_DF.select("start_time").show()
+#spark_DF.printSchema()
+#spark_DF.select("start_time").show()
+spark_DF.show()

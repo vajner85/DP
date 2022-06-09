@@ -4,15 +4,28 @@ import logging
 import sshtunnel
 from sshtunnel import SSHTunnelForwarder
 
-# Configure your credentials
-ssh_host = '173.249.9.41'
-ssh_username = 'edasmon'
-ssh_password = 'Laborato5'
-database_username = 'edasmon'
-database_password = 'edas2016'
-database_name = 'EDASMON'
-localhost = '127.0.0.1'
+ssh_host = ''
+ssh_username = ''
+ssh_password = ''
+database_username = ''
+database_password = ''
+database_name = ''
+localhost = ''
 
+# Configure your credentials
+def set_credentials(ssh_host_: str, ssh_username_: str, ssh_password_: str, database_username_: str,
+                database_password_: str, database_name_: str):
+    """ Insert connection details
+        Sets ssh and database username, name and password
+    """
+    global ssh_host; global ssh_username; global ssh_password; global database_username; global database_password; global database_name; global localhost
+    ssh_host = ssh_host_
+    ssh_username = ssh_username_
+    ssh_password = ssh_password_
+    database_username = database_username_
+    database_password = database_password_
+    database_name = database_name_
+    localhost = '127.0.0.1'
 
 # Open an SSH tunnel
 def open_ssh_tunnel(verbose=False):
@@ -79,3 +92,15 @@ def close_ssh_tunnel():
     """
 
     tunnel.close
+
+
+"""
+School server connection credentials
+ssh_host = '173.249.9.41'
+ssh_username = 'edasmon'
+ssh_password = 'Laborato5'
+database_username = 'edasmon'
+database_password = 'edas2016'
+database_name = 'EDASMON'
+localhost = '127.0.0.1'
+"""

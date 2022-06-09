@@ -30,8 +30,8 @@ coords_ren = coords_red.toDF(*newColumns)
 meanLat = coords_ren.groupby().mean("lat").take(1)[0][0]
 meanLon = coords_ren.groupby().mean("lon").take(1)[0][0]
 
-coords_ren = coords_ren\
-    .withColumn("latMean", lit(meanLat))\
+coords_ren = coords_ren \
+    .withColumn("latMean", lit(meanLat)) \
     .withColumn("lonMean", lit(meanLon))
 
 # Spherical distance calcualtion based on latitude and longitude with Apache Spark (inspiration: pavlov99, harpaj)
@@ -39,7 +39,7 @@ coords_dist = coords_ren.withColumn("a", (
         pow(sin(radians(col("lat") - col("latMean")) / 2), 2) +
         cos(radians(col("latMean"))) * cos(radians(col("lat"))) *
         pow(sin(radians(col("lon") - col("lonMean")) / 2), 2)
-    )).withColumn("distance_deviation[m]", atan2(sqrt(col("a")), sqrt(-col("a") + 1)) * 12742000)
+)).withColumn("distance_deviation[m]", atan2(sqrt(col("a")), sqrt(-col("a") + 1)) * 12742000)
 
 coords_dist.show()
 coords_dist.select("start_time", "distance_deviation[m]").orderBy(col("distance_deviation[m]").desc()).show()
@@ -48,7 +48,7 @@ coords_graph = coords_dist.where(col("distance_deviation[m]") < 0.01)
 
 # Doing the heavy lifting in Spark. We could leverage the `histogram` function from the RDD api
 
-dist_histogram = coords_graph.select(round('distance_deviation[m]',4)).rdd.flatMap(lambda x: x).histogram(20)
+dist_histogram = coords_graph.select(round('distance_deviation[m]', 4)).rdd.flatMap(lambda x: x).histogram(20)
 print(dist_histogram)
 # Loading the Computed Histogram into a Pandas Dataframe for plotting
 pd.DataFrame(
@@ -59,3 +59,4 @@ pd.DataFrame(
 ).plot(kind='bar')
 plt.show()
 
+coords_dist.write.csv("E:\skola\DP\DP\Outputs_write\odchylky.csv", header=True, mode="errorifexists")
