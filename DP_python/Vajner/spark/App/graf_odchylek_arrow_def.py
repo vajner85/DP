@@ -1,25 +1,24 @@
 import pyspark.sql
-from pyspark.sql import SparkSession
-from pyspark.sql.functions import col
 import matplotlib.pyplot as plt
 import numpy as np
 from geographiclib.geodesic import Geodesic
 import math as m
 
 
-def graph_deviation(coords: pyspark.sql.DataFrame):
+def graph_deviation(coords: pyspark.sql.DataFrame, start_lat_column_name: str, start_lon_column_name: str, lat_column_name: str,
+                        lon_column_name: str, distance_deviation_column_name: str):
     """ coords is PySpark DataFrame
     Creates graph of deviations from avg. point destination based on DF with columns named and containing:
     "distance_deviation[m]" - deviations from point in metres
-    "latMean" - mean of latitudes
-    "lonMean" - mean of longitudes
-    "lat" - latitude of point
-    "lon" - longitude of point
+    "start_lat_column_name" - mean of latitudes / starting point lat/x
+    "start_lon_column_name" - mean of longitudes / starting point lon/y
+    "lat_column_name" - latitude of point / endpoint
+    "lon_column_name" - longitude of point / endpoint
     """
 
     # selection of mean lat and long as value
-    Mean_lat = coords.select("latMean").take(1)[0][0]
-    Mean_lon = coords.select("lonMean").take(1)[0][0]
+    Mean_lat = coords.select(start_lat_column_name).take(1)[0][0]
+    Mean_lon = coords.select(start_lon_column_name).take(1)[0][0]
 
     # funkcion - bearing calculation
     def get_bearing(lat1, lat2, long1, long2):
@@ -29,9 +28,9 @@ def graph_deviation(coords: pyspark.sql.DataFrame):
         return brng
 
     # selecting latitude, longtitude and distance as lists
-    lat_list = coords.select('lat').rdd.flatMap(lambda x: x).collect()
-    lon_list = coords.select('lon').rdd.flatMap(lambda x: x).collect()
-    dist_list = coords.select('distance_deviation[m]').rdd.flatMap(lambda x: x).collect()
+    lat_list = coords.select(lat_column_name).rdd.flatMap(lambda x: x).collect()
+    lon_list = coords.select(lon_column_name).rdd.flatMap(lambda x: x).collect()
+    dist_list = coords.select(distance_deviation_column_name).rdd.flatMap(lambda x: x).collect()
 
     # bearing calculation from lat and long
     bearing_list = []
@@ -51,8 +50,8 @@ def graph_deviation(coords: pyspark.sql.DataFrame):
         V.append(v)
 
     # list of lat and long mean
-    latMean_list = coords.select('latMean').rdd.flatMap(lambda x: x).collect()
-    lonMean_list = coords.select('lonMean').rdd.flatMap(lambda x: x).collect()
+    latMean_list = coords.select(start_lat_column_name).rdd.flatMap(lambda x: x).collect()
+    lonMean_list = coords.select(start_lon_column_name).rdd.flatMap(lambda x: x).collect()
 
     # number of obervations
     number = len(latMean_list)

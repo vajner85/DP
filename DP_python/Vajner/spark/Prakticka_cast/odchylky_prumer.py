@@ -42,6 +42,7 @@ coords_dist = coords_ren.withColumn("a", (
 )).withColumn("distance_deviation[m]", atan2(sqrt(col("a")), sqrt(-col("a") + 1)) * 12742000)
 
 coords_dist.show()
+coords_dist.collect()
 coords_dist.select("start_time", "distance_deviation[m]").orderBy(col("distance_deviation[m]").desc()).show()
 
 coords_graph = coords_dist.where(col("distance_deviation[m]") < 0.01)

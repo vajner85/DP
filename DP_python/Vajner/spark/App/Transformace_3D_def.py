@@ -33,12 +33,10 @@ def transformace_3d(coords: pyspark.sql.DataFrame, input_system: str, output_sys
                                          )
     coords_jtsk = coords_jtsk_rdd.toDF([identifier_column_name, "coords"])
 
-    coords_jtsk.show()
 
     coords_sjtsk_rdd = coords_jtsk.rdd.map(lambda x:
                                            (x[identifier_column_name], x.coords[0], x.coords[1], x.coords[2])
                                            )
     coords_sjtsk = coords_sjtsk_rdd.toDF([identifier_column_name, "Y/lat", "X/lon", "alt"])
-    coords_sjtsk.show()
 
-    coords_sjtsk.write.csv("E:\skola\DP\DP\Outputs_write\Output_transformace")
+    return coords_sjtsk.collect()

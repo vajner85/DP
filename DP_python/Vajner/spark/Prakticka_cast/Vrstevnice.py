@@ -19,6 +19,7 @@ coords = coords \
     .withColumn("Y", col("Y").cast(DoubleType())) \
     .withColumn("Z", col("Z").cast(DoubleType()))
 
+#transforming DF columns to lists
 x_list = coords.select('X').rdd.flatMap(lambda x: x).collect()
 y_list = coords.select('Y').rdd.flatMap(lambda x: x).collect()
 z_list = coords.select('Z').rdd.flatMap(lambda x: x).collect()

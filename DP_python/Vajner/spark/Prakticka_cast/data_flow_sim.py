@@ -7,10 +7,13 @@ sc = SparkSession.builder \
     .appName("Vypocet_odchylek") \
     .getOrCreate()
 
+#path
 path = 'E:\skola\DP\logovani_ublox\data_bez_cisel\proc_checked.csv'
 
+#read
 coords = sc.read.csv(path, sep=',', header=True)
 
+#retype
 coords = coords \
     .withColumn("start_time", col("start_time").cast(TimestampType())) \
     .withColumn("lat_mean", col("lat_mean").cast(DoubleType())) \
@@ -20,8 +23,10 @@ coords = coords \
     .withColumn("alt_mean", col("alt_mean").cast(DoubleType())) \
     .withColumn("alt_std", col("alt_std").cast(DoubleType()))
 
+#selectin columns
 coords_red = coords.select("start_time", "lat_mean", "lon_mean", "alt_mean")
 
+#rename columns
 newColumns = ["start_time", "lat", "lon", "alt"]
 coords_renew = coords_red.toDF(*newColumns)
 
@@ -31,9 +36,11 @@ for i in range(1, coords_renew.count()):
     #print(data_flow_sample)
     coords_ren = sc.createDataFrame(data_flow_sample)
 
+    #selecting literal value of lat,long mean
     meanLat = coords_ren.groupby().mean("lat").take(1)[0][0]
     meanLon = coords_ren.groupby().mean("lon").take(1)[0][0]
 
+    #creating column of literals
     coords_ren = coords_ren \
         .withColumn("latMean", lit(meanLat)) \
         .withColumn("lonMean", lit(meanLon))

@@ -57,4 +57,6 @@ coords_sjtsk_rdd = coords_jtsk.rdd.map(lambda x:
 coords_sjtsk = coords_sjtsk_rdd.toDF(["start_time", "Y", "X", "alt"])
 coords_sjtsk.show()
 
-coords_sjtsk.write.csv("E:\skola\DP\DP\Outputs_write\Output_transformace")
+#coords_sjtsk.write.csv("E:\skola\DP\DP\Outputs_write\Output_transformace")
+
+coords_sjtsk.show()

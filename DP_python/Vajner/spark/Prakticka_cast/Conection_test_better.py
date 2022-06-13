@@ -5,11 +5,13 @@ from pyspark.sql.functions import *
 from pyspark.sql.types import *
 import re as re
 
+# spark session
 sc = SparkSession.builder \
     .master("local[*]") \
     .appName("Import") \
     .getOrCreate()
 
+# setting connection details for ssh
 set_credentials(
     ssh_host_='173.249.9.41',
     ssh_username_='edasmon',
@@ -18,6 +20,7 @@ set_credentials(
     database_password_='edas2016',
     database_name_='EDASMON')
 
+# ssh tunnel commands
 open_ssh_tunnel()
 mysql_connect()
 df = run_query("SELECT * FROM ublox_test4")
@@ -25,33 +28,24 @@ df.head()
 mysql_disconnect()
 close_ssh_tunnel()
 
-#print(df)
-
+# Export to excel
 # df.to_excel(r'E:\skola\DP\DP\Outputs_write\Output_mysql.xlsx', sheet_name='Sheet1', na_rep="")
 
-
+# automated finding of pandas column with datetime or object type
 column_name = df.columns
-#print(column_name)
+
 for i in range(0, len(column_name)):
     coll_name_pd = str(column_name[i])
     s = df[coll_name_pd].iloc[0]
-    #print(s)
-    #print(type(s))
+    # conversion to string type for pysark later
     if type(s) == datetime.datetime or type(s) == object:
         df[coll_name_pd] = df[coll_name_pd].astype('str')
 
-# print(df.dtypes)
-
+# data frame conversion from pandas to pyspark
 sc.conf.set("spark.sql.execution.arrow.enabled", "true")
 spark_DF = sc.createDataFrame(df)
 
-# spark_DF = spark_DF.withColumn("start_time", col("start_time").cast(TimestampType()))
-
-# spark_DF.printSchema()
-# spark_DF.select("start_time").show()
-# spark_DF.show()
-
-# find time related fata column and convert its format to timestamp if matches
+# find time related data column and convert its format to timestamp if matches
 time_columns = [x for x in spark_DF.columns if 'time' in x]
 
 for i in range(0, len(time_columns)):
@@ -68,10 +62,7 @@ for i in range(0, len(time_columns)):
     else:
         continue
 
-"""
-if re.fullmatch(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}', s):
+results = spark_DF.collect()
 
-
-s = spark_DF.first()["start_time"]
-print(re.fullmatch(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}', s))
-"""
+for i in range(0, len(results)):
+    print(results[i])
