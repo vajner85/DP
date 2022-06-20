@@ -16,7 +16,9 @@ path = "E:\skola\DP\DP\Outputs_write\odchylky.csv\part-00000-903cdf65-8595-47bb-
 
 coords = sc.read.csv(path, sep=',', header=True, inferSchema=True)
 
-coords = sc.createDataFrame(coords.select("*").orderBy(col("distance_deviation[m]")).take(50))
+coords.select("distance_deviation[m]", "lon").collect()
+coords.show()
+#coords = sc.createDataFrame(coords.select("*").orderBy(col("distance_deviation[m]")).take(50))
 
 #graph_deviation(coords=coords, start_lat_column_name='latMean', lat_column_name='lat', start_lon_column_name='lonMean', lon_column_name='lon', distance_deviation_column_name='distance_deviation[m]')
 
@@ -31,7 +33,8 @@ coords2 = sc.read.csv(path2, sep=' ', header=True)
 
 path3 = path = 'E:\skola\DP\logovani_ublox\data_bez_cisel\proc_checked.csv'
 coords = sc.read.csv(path3, sep=',', header=True, inferSchema=True)
-c = deviation_from_mean(coords=coords, identifier_column_name="start_time", lat_column_name="lat_mean", lon_column_name="lon_mean", alt_column_name= "alt_mean")
-
+#c = deviation_from_mean(coords=coords, identifier_column_name="start_time", lat_column_name="lat_mean", lon_column_name="lon_mean", alt_column_name= "alt_mean")
+'''
 for i in range(0, 20):
     print(c[i])
+'''

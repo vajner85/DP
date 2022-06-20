@@ -38,7 +38,7 @@ levels = np.linspace(np.min(Z), np.max(Z), 50)
 fig, ax = plt.subplots()
 
 ax.plot(X, Y, 'o', markersize=2, color='lightgrey')
-ax.tricontourf(X, Y, Z, levels=levels)
+ax.tricontour(X, Y, Z, levels=levels)
 
 ax.set(xlim=(0, np.max(X)+100), ylim=(0, np.max(Y)+100))
 
