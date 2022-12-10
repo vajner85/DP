@@ -16,8 +16,9 @@ path = "E:\skola\DP\DP\Outputs_write\odchylky.csv\part-00000-903cdf65-8595-47bb-
 
 coords = sc.read.csv(path, sep=',', header=True, inferSchema=True)
 
-coords.select("distance_deviation[m]", "lon").collect()
-coords.show()
+#coords.select("distance_deviation[m]", "lon").collect()
+#coords.show()
+
 #coords = sc.createDataFrame(coords.select("*").orderBy(col("distance_deviation[m]")).take(50))
 
 #graph_deviation(coords=coords, start_lat_column_name='latMean', lat_column_name='lat', start_lon_column_name='lonMean', lon_column_name='lon', distance_deviation_column_name='distance_deviation[m]')
@@ -38,3 +39,5 @@ coords = sc.read.csv(path3, sep=',', header=True, inferSchema=True)
 for i in range(0, 20):
     print(c[i])
 '''
+
+coords.write.
